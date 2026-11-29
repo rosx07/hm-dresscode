@@ -1,0 +1,107 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { getRepository } from "@/lib/repository";
+import {
+  LOCATION_MAX_LENGTH,
+  MAX_MOOD_TAGS,
+  MOOD_TAG_MAX_LENGTH,
+  normalizeMoodTag,
+  OUTFIT_MAX_LENGTH,
+} from "@/lib/types";
+
+// 폼 제출 결과. 컴포넌트가 안내 문구를 표시할 때 사용합니다.
+export interface FormState {
+  // 필드별 안내 문구 (해당 필드에 문제가 있을 때만 존재)
+  errors?: {
+    location?: string;
+    moodTags?: string;
+    outfit?: string;
+  };
+  // 성공 여부 (성공 시 폼 초기화 등에 사용)
+  success?: boolean;
+  // 사용자에게 보일 상단 메시지
+  message?: string;
+}
+
+export async function createPost(
+  _prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const location = String(formData.get("location") ?? "").trim();
+  const outfit = String(formData.get("outfit") ?? "").trim();
+
+  // moodTags는 폼에서 JSON 문자열로 전달됩니다. (칩 UI에서 관리)
+  let moodTags: string[] = [];
+  const rawTags = formData.get("moodTags");
+  if (typeof rawTags === "string" && rawTags.length > 0) {
+    try {
+      const parsed = JSON.parse(rawTags);
+      if (Array.isArray(parsed)) {
+        moodTags = parsed
+          .map((t) => normalizeMoodTag(String(t)))
+          .filter((t) => t.length > 0);
+      }
+    } catch {
+      moodTags = [];
+    }
+  }
+
+  // 중복 제거 (대소문자 구분 없이)
+  const seen = new Set<string>();
+  moodTags = moodTags.filter((t) => {
+    const key = t.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  const errors: NonNullable<FormState["errors"]> = {};
+
+  // 장소: 필수 + 길이 제한
+  if (!location) {
+    errors.location = "장소를 입력해 주세요.";
+  } else if (location.length > LOCATION_MAX_LENGTH) {
+    errors.location = `장소는 ${LOCATION_MAX_LENGTH}자 이내로 입력해 주세요.`;
+  }
+
+  // 분위기 키워드: 최소 1개 필수 + 개수/길이 제한
+  if (moodTags.length === 0) {
+    errors.moodTags = "분위기 키워드를 최소 1개 이상 추가해 주세요.";
+  } else if (moodTags.length > MAX_MOOD_TAGS) {
+    errors.moodTags = `분위기 키워드는 최대 ${MAX_MOOD_TAGS}개까지 추가할 수 있어요.`;
+  } else if (moodTags.some((t) => t.length > MOOD_TAG_MAX_LENGTH)) {
+    errors.moodTags = `각 키워드는 ${MOOD_TAG_MAX_LENGTH}자 이내로 입력해 주세요.`;
+  }
+
+  // 추천 옷차림: 선택 사항. 입력된 경우에만 길이 제한.
+  if (outfit.length > OUTFIT_MAX_LENGTH) {
+    errors.outfit = `추천 옷차림은 ${OUTFIT_MAX_LENGTH}자 이내로 입력해 주세요.`;
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { errors, success: false };
+  }
+
+  await getRepository().create({
+    location,
+    moodTags,
+    outfit, // 빈 문자열 허용 (선택 항목)
+    // 좌표는 지금 입력받지 않습니다. 지도 기능에서 채웁니다.
+    latitude: null,
+    longitude: null,
+  });
+
+  revalidatePath("/");
+
+  return { success: true, message: "등록되었습니다." };
+}
+
+export async function deletePost(id: string): Promise<{ success: boolean }> {
+  if (!id) {
+    return { success: false };
+  }
+  const removed = await getRepository().remove(id);
+  revalidatePath("/");
+  return { success: removed };
+}

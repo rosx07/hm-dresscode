@@ -11,12 +11,14 @@ export default async function Home() {
   return (
     <main className="page">
       <header className="hero">
-        <p className="hero__brand">MOODMAP</p>
-        <h1 className="hero__title">장소의 분위기를 기록하다</h1>
-        <p className="hero__sub">
-          전국 어디든 장소를 입력하고, 그곳의 분위기를 해시태그로 남기세요.
-          어울리는 옷차림도 함께 공유할 수 있어요.
-        </p>
+        <div className="hero__glass">
+          <p className="hero__brand">MOODMAP</p>
+          <h1 className="hero__title">장소의 분위기를 기록하다</h1>
+          <p className="hero__sub">
+            전국 어디든 장소를 입력하고, 그곳의 분위기를 해시태그로 남기세요.
+            어울리는 옷차림도 함께 공유할 수 있어요.
+          </p>
+        </div>
       </header>
 
       <div className="grid">

@@ -56,10 +56,15 @@ export default function PostCard({ post }: { post: Post }) {
       </div>
 
       {post.outfit ? (
-        <p className="post__outfit">
-          <span className="post__outfit-label">추천 옷차림</span>
-          {post.outfit}
-        </p>
+        <div className="outfit-card">
+          <div className="outfit-card__head">
+            <span className="outfit-card__label">( 추천 코디 )</span>
+            <span className="outfit-card__arrow" aria-hidden="true">
+              ↗
+            </span>
+          </div>
+          <p className="outfit-card__text">{post.outfit}</p>
+        </div>
       ) : null}
 
       <time className="post__date">{formatDate(post.createdAt)}</time>

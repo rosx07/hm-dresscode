@@ -5,6 +5,9 @@
   --surface-2: #c7ccbe;   /* 입력/칩 등 더 밝은 면 */
   --cream: #edeae0;       /* 크림 텍스트/포인트 */
   --cream-dim: #dcdacf;   /* 약한 크림 */
+  --peach: #efb399;       /* 살구/피치 포인트 */
+  --peach-soft: #f3c6b2;  /* 약한 피치 */
+  --white: #f7f6f3;       /* 트렌디 카드용 오프화이트 */
   --ink: #40453b;         /* 짙은 올리브 — 본문 보조 */
   --ink-soft: #5c6156;    /* 보조 텍스트 */
   --line: rgba(64, 69, 59, 0.16);     /* 얇은 경계선 */
@@ -84,7 +87,7 @@ body {
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.03em;
-  color: var(--cream);
+  color: var(--peach);
   margin: 0 0 var(--space-md);
 }
 
@@ -439,23 +442,55 @@ textarea:focus {
   padding: 0.16rem 0.6rem;
 }
 
-.post__outfit {
+/* ── Outfit card — 트렌디 커머스 카드 ──── */
+.outfit-card {
   margin: var(--space-sm) 0 0;
-  font-size: 0.92rem;
-  line-height: 1.7;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.outfit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(64, 69, 59, 0.12);
+}
+
+.outfit-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.outfit-card__label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.outfit-card__arrow {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.55;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.outfit-card:hover .outfit-card__arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.outfit-card__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: var(--ink);
   white-space: pre-wrap;
   word-break: break-word;
-}
-
-.post__outfit-label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 0.2rem;
 }
 
 .post__date {

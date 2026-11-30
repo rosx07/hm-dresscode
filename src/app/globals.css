@@ -1,24 +1,26 @@
 :root {
-  /* ── Sage minimal palette ─────────────── */
-  --bg: #b4bba9;          /* 세이지 그린 배경 */
-  --surface: #bdc3b3;     /* 카드: 배경보다 살짝 밝게 */
-  --surface-2: #c7ccbe;   /* 입력/칩 등 더 밝은 면 */
-  --cream: #edeae0;       /* 크림 텍스트/포인트 */
-  --cream-dim: #dcdacf;   /* 약한 크림 */
-  --peach: #efb399;       /* 살구/피치 포인트 */
-  --peach-soft: #f3c6b2;  /* 약한 피치 */
-  --white: #f7f6f3;       /* 트렌디 카드용 오프화이트 */
-  --ink: #40453b;         /* 짙은 올리브 — 본문 보조 */
-  --ink-soft: #5c6156;    /* 보조 텍스트 */
-  --line: rgba(64, 69, 59, 0.16);     /* 얇은 경계선 */
-  --line-strong: rgba(64, 69, 59, 0.3);
-  --error: #a14034;
-  --success: #41694f;
+  /* ── Mint minimal palette ─────────────── */
+  --bg: #9fb9ad;          /* 민트/그레이 그린 배경 */
+  --white: #ffffff;       /* 깨끗한 화이트 카드 */
+  --surface: #ffffff;     /* 카드면 = 화이트 */
+  --surface-2: #f4f6f4;   /* 입력창 등 아주 옅은 면 */
+  --peach: #f0b79e;       /* 살구/피치 포인트 */
+  --peach-soft: #f6cfbc;  /* 약한 피치 */
+  --cream: #f2efe8;       /* 크림 */
+  --ink: #26302b;         /* 짙은 그린잉크 — 제목/본문 */
+  --ink-soft: #6a756f;    /* 보조 텍스트 */
+  --line: rgba(38, 48, 43, 0.1);      /* 얇은 경계선 */
+  --line-strong: rgba(38, 48, 43, 0.22);
+  --error: #c0493b;
+  --success: #3f8763;
 
   /* ── Radius & spacing ─────────────────── */
-  --radius-lg: 14px;
-  --radius: 10px;
-  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-sm: 11px;
+
+  --shadow-card: 0 10px 30px rgba(38, 48, 43, 0.08);
+  --shadow-card-hover: 0 16px 40px rgba(38, 48, 43, 0.12);
 
   --space-2xs: 0.35rem;
   --space-xs: 0.6rem;
@@ -114,12 +116,13 @@ body {
   }
 }
 
-/* ── Flat card base ───────────────────── */
+/* ── Clean white card ─────────────────── */
 .card {
-  background: var(--surface);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* ── Form ─────────────────────────────── */
@@ -165,38 +168,41 @@ body {
 
 .req {
   color: var(--error);
-  background: rgba(161, 64, 52, 0.12);
+  background: rgba(192, 73, 59, 0.12);
 }
 
 .opt {
   color: var(--ink-soft);
-  background: rgba(64, 69, 59, 0.1);
+  background: rgba(38, 48, 43, 0.08);
 }
 
 input[type="text"],
 textarea {
   font: inherit;
   font-size: 0.95rem;
-  padding: 0.65rem 0.8rem;
+  padding: 0.8rem 0.95rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   color: var(--ink);
   width: 100%;
   resize: vertical;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 input[type="text"]::placeholder,
 textarea::placeholder {
   color: var(--ink-soft);
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
 input[type="text"]:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--line-strong);
+  background: var(--white);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(38, 48, 43, 0.08);
 }
 
 [aria-invalid="true"] {
@@ -230,9 +236,11 @@ textarea:focus {
 }
 
 .btn--primary {
-  color: var(--cream);
+  color: #fff;
   background: var(--ink);
   width: 100%;
+  border-radius: 999px;
+  padding: 0.95rem 1rem;
 }
 
 .btn--primary:hover:not(:disabled) {
@@ -281,7 +289,7 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
-  background: var(--bg);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--ink);
   border-radius: 999px;
@@ -353,12 +361,13 @@ textarea:focus {
 .empty {
   color: var(--ink-soft);
   font-size: 0.92rem;
-  background: var(--surface);
+  background: var(--white);
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-lg);
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-xl) var(--space-md);
   margin: 0;
   text-align: center;
+  box-shadow: var(--shadow-card);
 }
 
 .post-list {
@@ -371,15 +380,17 @@ textarea:focus {
 }
 
 .post {
-  background: var(--surface);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: var(--space-md);
-  transition: border-color 0.15s ease;
+  padding: var(--space-md) var(--space-md) calc(var(--space-md) + 0.1rem);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .post:hover {
-  border-color: var(--line-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .post__head {
@@ -417,7 +428,7 @@ textarea:focus {
 
 .post__delete:hover:not(:disabled) {
   color: var(--error);
-  border-color: rgba(161, 64, 52, 0.5);
+  border-color: rgba(192, 73, 59, 0.5);
 }
 
 .post__delete:disabled {
@@ -445,16 +456,20 @@ textarea:focus {
 /* ── Outfit card — 트렌디 커머스 카드 ──── */
 .outfit-card {
   margin: var(--space-sm) 0 0;
-  background: var(--white);
+  background: linear-gradient(
+    135deg,
+    rgba(159, 185, 173, 0.16),
+    rgba(240, 183, 158, 0.14)
+  );
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + 0.15rem);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .outfit-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(64, 69, 59, 0.12);
+  box-shadow: 0 10px 24px rgba(38, 48, 43, 0.1);
 }
 
 .outfit-card__head {

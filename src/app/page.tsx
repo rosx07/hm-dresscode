@@ -1,8 +1,7 @@
 import PostForm from "@/components/PostForm";
 import PostList from "@/components/PostList";
 import HeroCards from "@/components/HeroCards";
-import BentoGrid from "@/components/BentoGrid";
-import MoodShowcase from "@/components/MoodShowcase";
+import ReadyToWear from "@/components/ReadyToWear";
 import { getRepository } from "@/lib/repository";
 
 // 저장된 최신 상태를 매 요청마다 읽습니다.
@@ -12,91 +11,70 @@ export default async function Home() {
   const posts = await getRepository().list();
 
   return (
-    <div className="site">
-      {/* ── 상단 투명 네비게이션 ───────────── */}
-      <header className="nav">
-        <div className="nav__inner">
-          <a href="#top" className="nav__logo">
-            MOODMAP
+    <div className="site" id="top">
+      {/* ── 1줄 미니멀 헤더 ───────────────── */}
+      <header className="topbar">
+        <div className="topbar__side topbar__side--left">
+          <a href="#showcase" className="iconbtn" aria-label="검색">
+            {/* search */}
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
           </a>
-          <nav className="nav__menu" aria-label="주요 메뉴">
-            <a href="#showcase" className="nav__link">
-              룩북
-            </a>
-            <a href="#intro" className="nav__link">
-              소개
-            </a>
-            <a href="#record" className="nav__link">
-              기록하기
-            </a>
-            <a href="#record" className="nav__link nav__link--cta">
-              시작하기
-            </a>
-          </nav>
+        </div>
+
+        <a href="#top" className="topbar__logo">
+          moodmap
+        </a>
+
+        <div className="topbar__side topbar__side--right">
+          <a href="#record" className="iconbtn" aria-label="장바구니">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M6 7h12l-1 12H7L6 7z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d="M9 7a3 3 0 016 0" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </a>
+          <a href="#showcase" className="iconbtn" aria-label="찜">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 20s-7-4.5-7-9.5A3.5 3.5 0 0112 7a3.5 3.5 0 017 3.5c0 5-7 9.5-7 9.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+            </svg>
+          </a>
+          <a href="#record" className="iconbtn" aria-label="계정">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </a>
+          <a href="#intro" className="iconbtn" aria-label="메뉴">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </a>
         </div>
       </header>
 
-      {/* ── 풀블리드 아치 히어로 ───────────── */}
-      <section className="hero" id="top">
-        <div className="hero__inner">
-          <div className="hero__left">
-            <p className="hero__brand">MOODMAP</p>
-            <div className="hero__glass">
-              <h1 className="hero__title">장소의 분위기를 기록하다</h1>
-              <p className="hero__sub">
-                전국 어디든 장소를 입력하고, 그곳의 분위기를 해시태그로 남기세요.
-                어울리는 옷차림도 함께 공유할 수 있어요.
-              </p>
-            </div>
-            <a href="#record" className="hero__search" role="button">
-              <span className="hero__search-text">장소를 입력해 무드 남기기</span>
-              <span className="hero__search-go" aria-hidden="true">
-                →
-              </span>
-            </a>
-          </div>
-          <div className="hero__right">
-            <HeroCards />
-          </div>
-        </div>
+      {/* ── 히어로 룩북 배너 ──────────────── */}
+      <section className="hero">
+        <HeroCards />
+        <a href="#record" className="hero__cta">
+          SHOP NOW
+        </a>
       </section>
 
       <main className="page">
-        {/* ── 비대칭 2단 소개 + Bento ───────── */}
-        <section className="intro" id="intro">
-          <div className="intro__left">
-            <span className="section-head__eyebrow">Editorial</span>
-            <h2 className="intro__title">
-              장소의 무드를 읽고,
-              <br />
-              옷차림을 완성하다
-            </h2>
-            <p className="intro__text">
-              같은 거리라도 분위기는 저마다 다릅니다. MOODMAP은 장소마다의 무드를
-              해시태그로 모으고, 그에 어울리는 드레스코드를 함께 제안합니다.
-              오늘의 공간에 꼭 맞는 옷차림을 찾아보세요.
-            </p>
-            <a href="#showcase" className="btn btn--primary btn--pill intro__cta">
-              무드 룩북 둘러보기
-            </a>
-          </div>
-          <div className="intro__right">
-            <BentoGrid />
-          </div>
-        </section>
-
-        {/* ── 3단 쇼케이스 대시보드 ─────────── */}
-        <MoodShowcase />
+        {/* ── READY-TO-WEAR + CATEGORIES ───── */}
+        <ReadyToWear />
 
         {/* ── 내 무드 기록하기 (실제 기능) ──── */}
         <section className="record" id="record">
-          <div className="section-head">
-            <span className="section-head__eyebrow">Record</span>
-            <h2 className="section-head__title">내 무드 기록하기</h2>
-            <p className="section-head__sub">
-              다녀온 장소의 분위기와 옷차림을 직접 남겨보세요.
-            </p>
+          <div className="rail">
+            <span className="rail__label">Record</span>
           </div>
+          <h2 className="record__title">내 무드 기록하기</h2>
+          <p className="record__sub">
+            다녀온 장소의 분위기와 옷차림을 직접 남겨보세요.
+          </p>
           <div className="grid">
             <PostForm />
             <PostList posts={posts} />
@@ -105,7 +83,7 @@ export default async function Home() {
       </main>
 
       <footer className="footer">
-        <span className="footer__logo">MOODMAP</span>
+        <span className="footer__logo">moodmap</span>
         <span className="footer__copy">장소의 분위기를 기록하다</span>
       </footer>
     </div>

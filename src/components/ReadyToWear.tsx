@@ -2,18 +2,18 @@
 // 실제 상품 데이터는 없어 룩북 스타일 플레이스홀더로 구성합니다.
 
 interface Item {
-  name: string;
-  price: string;
+  place: string;
+  area: string;
   mood: string;
   bg: string; // 컷아웃 플레이스홀더 배경
 }
 
 const ITEMS: Item[] = [
-  { name: "Urban Commuter", price: "160 $", mood: "미니멀", bg: "linear-gradient(160deg,#eef0f4,#c9d2e4)" },
-  { name: "Charcoal Layer", price: "185 $", mood: "모던", bg: "linear-gradient(160deg,#e7e9ee,#b7bdca)" },
-  { name: "Winter Trench", price: "210 $", mood: "클래식", bg: "linear-gradient(160deg,#edeef1,#c3c9d6)" },
-  { name: "Soft Trench", price: "260 $", mood: "뉴트럴", bg: "linear-gradient(160deg,#eef0f4,#cdd4e2)" },
-  { name: "Winter City Layer", price: "300 $", mood: "시크", bg: "linear-gradient(160deg,#e6e8ee,#aeb9d4)" },
+  { place: "성수 카페거리", area: "Seoul · Seongsu", mood: "미니멀", bg: "linear-gradient(160deg,#eef0f4,#c9d2e4)" },
+  { place: "한강 피크닉", area: "Seoul · Hangang", mood: "프레시", bg: "linear-gradient(160deg,#dcefe4,#aad0bb)" },
+  { place: "한남 전시회", area: "Seoul · Hannam", mood: "모노톤", bg: "linear-gradient(160deg,#e7e9ee,#b7bdca)" },
+  { place: "이태원 디너", area: "Seoul · Itaewon", mood: "엘레강스", bg: "linear-gradient(160deg,#efe1d6,#cbab93)" },
+  { place: "북촌 한옥길", area: "Seoul · Bukchon", mood: "클래식", bg: "linear-gradient(160deg,#eef0f4,#cdd4e2)" },
 ];
 
 const CATEGORIES = [
@@ -39,10 +39,10 @@ const PALETTES: Palette[] = [
 export default function ReadyToWear() {
   return (
     <>
-      {/* ── READY-TO-WEAR 상품 그리드 ─────── */}
+      {/* ── 장소별 무드 그리드 ────────────── */}
       <section className="rtw" id="showcase">
         <div className="rail">
-          <span className="rail__label">Ready-to-wear</span>
+          <span className="rail__label">Places &amp; Mood</span>
           <a href="#record" className="rail__more">
             see more&nbsp;→
           </a>
@@ -50,13 +50,13 @@ export default function ReadyToWear() {
 
         <div className="product-grid">
           {ITEMS.map((item) => (
-            <article className="product" key={item.name}>
+            <article className="product" key={item.place}>
               <div className="product__shot" style={{ background: item.bg }}>
                 <span className="product__mood">#{item.mood}</span>
               </div>
               <div className="product__meta">
-                <span className="product__name">{item.name}</span>
-                <span className="product__price">{item.price}</span>
+                <span className="product__name">{item.place}</span>
+                <span className="product__price">{item.area}</span>
               </div>
             </article>
           ))}

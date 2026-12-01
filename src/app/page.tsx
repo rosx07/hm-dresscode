@@ -2,6 +2,7 @@ import PostForm from "@/components/PostForm";
 import PostList from "@/components/PostList";
 import HeroCards from "@/components/HeroCards";
 import ReadyToWear from "@/components/ReadyToWear";
+import Showroom from "@/components/Showroom";
 import { getRepository } from "@/lib/repository";
 
 // 저장된 최신 상태를 매 요청마다 읽습니다.
@@ -46,9 +47,10 @@ export default async function Home() {
               <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </a>
-          <a href="#intro" className="iconbtn" aria-label="메뉴">
+          <a href="#visit" className="iconbtn" aria-label="오시는 길">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+              <circle cx="12" cy="11" r="2.2" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </a>
         </div>
@@ -65,6 +67,9 @@ export default async function Home() {
       <main className="page">
         {/* ── READY-TO-WEAR + CATEGORIES ───── */}
         <ReadyToWear />
+
+        {/* ── 지도: 장소 안내 ──────────────── */}
+        <Showroom />
 
         {/* ── 내 무드 기록하기 (실제 기능) ──── */}
         <section className="record" id="record">

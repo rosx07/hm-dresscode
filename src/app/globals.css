@@ -353,6 +353,57 @@ body {
   color: var(--blue);
 }
 
+/* ── Color palette (행 리스트) ────────── */
+.palettes {
+  scroll-margin-top: 72px;
+}
+
+.pal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--hairline);
+}
+
+.pal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0.2rem;
+  border-bottom: var(--hairline);
+  transition: padding 0.18s ease;
+}
+
+.pal-row:hover {
+  padding-left: 1rem;
+}
+
+.pal-row__mood {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.pal-row__dots {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.pal-dot {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: var(--hairline);
+  transition: transform 0.16s ease;
+}
+
+.pal-row:hover .pal-dot {
+  transform: scale(1.08);
+}
+
 /* ── Record section title ─────────────── */
 .record__title {
   font-family: var(--font-serif);

@@ -23,6 +23,19 @@ const CATEGORIES = [
   "Accessories",
 ];
 
+// 무드별 컬러 팔레트 (이전 쇼케이스에서 쓰던 요소 복원)
+interface Palette {
+  mood: string;
+  colors: string[];
+}
+
+const PALETTES: Palette[] = [
+  { mood: "인더스트리얼 미니멀", colors: ["#2b3445", "#6b87b8", "#c9d2e4", "#f4f4f2"] },
+  { mood: "소프트 캐주얼", colors: ["#3f8763", "#a9cdbb", "#dfeee6", "#ffffff"] },
+  { mood: "아티스틱 모노톤", colors: ["#1d2029", "#5c6475", "#b7bdca", "#f5f6f8"] },
+  { mood: "웜 엘레강스", colors: ["#5a3a3a", "#b08968", "#e3d2c3", "#faf6f1"] },
+];
+
 export default function ReadyToWear() {
   return (
     <>
@@ -67,6 +80,31 @@ export default function ReadyToWear() {
                   →
                 </span>
               </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── COLOR PALETTE 행 리스트 ──────── */}
+      <section className="palettes">
+        <div className="rail">
+          <span className="rail__label">Color Palette</span>
+        </div>
+
+        <ul className="pal-list">
+          {PALETTES.map((p) => (
+            <li className="pal-row" key={p.mood}>
+              <span className="pal-row__mood">{p.mood}</span>
+              <span className="pal-row__dots">
+                {p.colors.map((c) => (
+                  <span
+                    key={c}
+                    className="pal-dot"
+                    style={{ background: c }}
+                    title={c}
+                  />
+                ))}
+              </span>
             </li>
           ))}
         </ul>

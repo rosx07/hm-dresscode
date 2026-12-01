@@ -885,6 +885,11 @@ textarea:focus {
   background: var(--bg-alt);
 }
 
+/* 컬러 OSM 타일을 디자인 톤에 맞게 은은한 무채색으로 */
+.leaflet-tile-pane {
+  filter: grayscale(0.9) contrast(0.92) brightness(1.04);
+}
+
 .map-pin__dot {
   display: block;
   width: 14px;

@@ -45,10 +45,11 @@ export default function LocationMap({ locations, activeId, onSelect }: Props) {
       className="map-canvas"
       attributionControl={false}
     >
-      {/* 차분한 무채색 타일 — 디자인 톤에 맞춤 */}
+      {/* 순정 OpenStreetMap 타일 — API 키 불필요 */}
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; OpenStreetMap &copy; CARTO'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; OpenStreetMap contributors'
+        maxZoom={19}
       />
       <Recenter lat={active.lat} lng={active.lng} />
       {locations.map((loc) => (

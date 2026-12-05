@@ -1,19 +1,22 @@
 // READY-TO-WEAR 상품 그리드 + CATEGORIES 행 리스트 (에디토리얼 룩북 데모)
 // 실제 상품 데이터는 없어 룩북 스타일 플레이스홀더로 구성합니다.
+import OutfitIllustration, { type OutfitId } from "./OutfitIllustrations";
 
 interface Item {
+  id: OutfitId;
   place: string;
   area: string;
   mood: string;
   bg: string; // 컷아웃 플레이스홀더 배경
+  chip: string; // 해시태그 칩 배경(그라데이션 진한 쪽) — 대비 강화
 }
 
 const ITEMS: Item[] = [
-  { place: "성수 카페거리", area: "Seoul · Seongsu", mood: "미니멀", bg: "linear-gradient(160deg,#eef0f4,#c9d2e4)" },
-  { place: "한강 피크닉", area: "Seoul · Hangang", mood: "프레시", bg: "linear-gradient(160deg,#dcefe4,#aad0bb)" },
-  { place: "한남 전시회", area: "Seoul · Hannam", mood: "모노톤", bg: "linear-gradient(160deg,#e7e9ee,#b7bdca)" },
-  { place: "이태원 디너", area: "Seoul · Itaewon", mood: "엘레강스", bg: "linear-gradient(160deg,#efe1d6,#cbab93)" },
-  { place: "북촌 한옥길", area: "Seoul · Bukchon", mood: "클래식", bg: "linear-gradient(160deg,#eef0f4,#cdd4e2)" },
+  { id: "seongsu", place: "성수 카페거리", area: "Seoul · Seongsu", mood: "미니멀", bg: "linear-gradient(160deg,#eef0f4,#c9d2e4)", chip: "#8ea0c8" },
+  { id: "hangang", place: "한강 피크닉", area: "Seoul · Hangang", mood: "프레시", bg: "linear-gradient(160deg,#dcefe4,#aad0bb)", chip: "#6ba986" },
+  { id: "hannam", place: "한남 전시회", area: "Seoul · Hannam", mood: "모노톤", bg: "linear-gradient(160deg,#e7e9ee,#b7bdca)", chip: "#7e8698" },
+  { id: "itaewon", place: "이태원 디너", area: "Seoul · Itaewon", mood: "엘레강스", bg: "linear-gradient(160deg,#efe1d6,#cbab93)", chip: "#b0855a" },
+  { id: "bukchon", place: "북촌 한옥길", area: "Seoul · Bukchon", mood: "클래식", bg: "linear-gradient(160deg,#eef0f4,#cdd4e2)", chip: "#8290b0" },
 ];
 
 const CATEGORIES = [
@@ -52,7 +55,10 @@ export default function ReadyToWear() {
           {ITEMS.map((item) => (
             <article className="product" key={item.place}>
               <div className="product__shot" style={{ background: item.bg }}>
-                <span className="product__mood">#{item.mood}</span>
+                <span className="product__mood" style={{ background: item.chip }}>
+                  #{item.mood}
+                </span>
+                <OutfitIllustration id={item.id} />
               </div>
               <div className="product__meta">
                 <span className="product__name">{item.place}</span>

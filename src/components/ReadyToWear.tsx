@@ -1,6 +1,21 @@
 // READY-TO-WEAR 상품 그리드 + CATEGORIES 행 리스트 (에디토리얼 룩북 데모)
 // 실제 상품 데이터는 없어 룩북 스타일 플레이스홀더로 구성합니다.
-import OutfitIllustration, { type OutfitId } from "./OutfitIllustrations";
+import type { ComponentType } from "react";
+import OutfitSeongsu from "./outfits/OutfitSeongsu";
+import OutfitHangang from "./outfits/OutfitHangang";
+import OutfitHannam from "./outfits/OutfitHannam";
+import OutfitItaewon from "./outfits/OutfitItaewon";
+import OutfitBukchon from "./outfits/OutfitBukchon";
+
+type OutfitId = "seongsu" | "hangang" | "hannam" | "itaewon" | "bukchon";
+
+const OUTFITS: Record<OutfitId, ComponentType> = {
+  seongsu: OutfitSeongsu,
+  hangang: OutfitHangang,
+  hannam: OutfitHannam,
+  itaewon: OutfitItaewon,
+  bukchon: OutfitBukchon,
+};
 
 interface Item {
   id: OutfitId;
@@ -52,20 +67,23 @@ export default function ReadyToWear() {
         </div>
 
         <div className="product-grid">
-          {ITEMS.map((item) => (
-            <article className="product" key={item.place}>
-              <div className="product__shot" style={{ background: item.bg }}>
-                <span className="product__mood" style={{ background: item.chip }}>
-                  #{item.mood}
-                </span>
-                <OutfitIllustration id={item.id} />
-              </div>
-              <div className="product__meta">
-                <span className="product__name">{item.place}</span>
-                <span className="product__price">{item.area}</span>
-              </div>
-            </article>
-          ))}
+          {ITEMS.map((item) => {
+            const Outfit = OUTFITS[item.id];
+            return (
+              <article className="product" key={item.place}>
+                <div className="product__shot" style={{ background: item.bg }}>
+                  <span className="product__mood" style={{ background: item.chip }}>
+                    #{item.mood}
+                  </span>
+                  <Outfit />
+                </div>
+                <div className="product__meta">
+                  <span className="product__name">{item.place}</span>
+                  <span className="product__price">{item.area}</span>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

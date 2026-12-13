@@ -19,6 +19,7 @@ import {
   DynamoDBDocumentClient,
   PutCommand,
   ScanCommand,
+  UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 import type { Post, PostInput } from "./types";
 
@@ -30,6 +31,12 @@ export interface PostRepository {
   create(input: PostInput): Promise<Post>;
   // id로 레코드 삭제. 삭제되었으면 true
   remove(id: string): Promise<boolean>;
+  // 좌표 업데이트(수동 핀 지정/재지오코딩용). 대상이 있으면 갱신된 레코드, 없으면 null
+  updateCoordinates(
+    id: string,
+    latitude: number | null,
+    longitude: number | null
+  ): Promise<Post | null>;
 }
 
 // 입력값으로부터 완성된 레코드 생성 (id/createdAt 부여)
@@ -97,6 +104,21 @@ export class FilePostRepository implements PostRepository {
     await this.writeAll(next);
     return true;
   }
+
+  async updateCoordinates(
+    id: string,
+    latitude: number | null,
+    longitude: number | null
+  ): Promise<Post | null> {
+    const items = await this.readAll();
+    const idx = items.findIndex((item) => item.id === id);
+    if (idx === -1) {
+      return null;
+    }
+    items[idx] = { ...items[idx], latitude, longitude };
+    await this.writeAll(items);
+    return items[idx];
+  }
 }
 
 // ────────────────────────────────────────────────────────────
@@ -119,6 +141,19 @@ export class InMemoryPostRepository implements PostRepository {
     const before = this.store.length;
     this.store = this.store.filter((item) => item.id !== id);
     return this.store.length < before;
+  }
+
+  async updateCoordinates(
+    id: string,
+    latitude: number | null,
+    longitude: number | null
+  ): Promise<Post | null> {
+    const idx = this.store.findIndex((item) => item.id === id);
+    if (idx === -1) {
+      return null;
+    }
+    this.store[idx] = { ...this.store[idx], latitude, longitude };
+    return this.store[idx];
   }
 }
 
@@ -162,6 +197,33 @@ export class DynamoDbPostRepository implements PostRepository {
     );
     // DynamoDB Delete는 존재 여부와 무관하게 성공합니다.
     return true;
+  }
+
+  async updateCoordinates(
+    id: string,
+    latitude: number | null,
+    longitude: number | null
+  ): Promise<Post | null> {
+    try {
+      const result = await this.doc.send(
+        new UpdateCommand({
+          TableName: this.tableName,
+          Key: { id },
+          // 대상이 존재할 때만 갱신 (없으면 조건 실패 → null)
+          ConditionExpression: "attribute_exists(id)",
+          UpdateExpression: "SET latitude = :lat, longitude = :lng",
+          ExpressionAttributeValues: { ":lat": latitude, ":lng": longitude },
+          ReturnValues: "ALL_NEW",
+        })
+      );
+      return (result.Attributes as Post | undefined) ?? null;
+    } catch (err: unknown) {
+      // 존재하지 않는 id면 조건 실패 → null로 처리
+      if ((err as { name?: string })?.name === "ConditionalCheckFailedException") {
+        return null;
+      }
+      throw err;
+    }
   }
 }
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { geocode } from "@/lib/geocoding";
 import { getRepository } from "@/lib/repository";
 import {
   LOCATION_MAX_LENGTH,
@@ -83,18 +84,26 @@ export async function createPost(
     return { errors, success: false };
   }
 
+  // 장소명을 좌표로 변환(지오코딩). 실패/결과없음이면 null이 돌아오며,
+  // 그래도 등록은 정상 진행합니다. ("검색 결과 없으면 좌표 없음"이 정상 흐름)
+  const geo = await geocode(location);
+
   await getRepository().create({
     location,
     moodTags,
     outfit, // 빈 문자열 허용 (선택 항목)
-    // 좌표는 지금 입력받지 않습니다. 지도 기능에서 채웁니다.
-    latitude: null,
-    longitude: null,
+    latitude: geo?.latitude ?? null,
+    longitude: geo?.longitude ?? null,
   });
 
   revalidatePath("/");
 
-  return { success: true, message: "등록되었습니다." };
+  return {
+    success: true,
+    message: geo
+      ? "등록되었습니다."
+      : "등록되었습니다. (장소 좌표를 찾지 못해 지도 표시는 보류됩니다.)",
+  };
 }
 
 export async function deletePost(id: string): Promise<{ success: boolean }> {
@@ -104,4 +113,49 @@ export async function deletePost(id: string): Promise<{ success: boolean }> {
   const removed = await getRepository().remove(id);
   revalidatePath("/");
   return { success: removed };
+}
+
+// 좌표 수동 지정(지도에서 핀을 직접 찍어 지정)용 Server Action.
+export async function setPostCoordinates(
+  id: string,
+  latitude: number,
+  longitude: number
+): Promise<{ success: boolean }> {
+  if (!id || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    return { success: false };
+  }
+  const updated = await getRepository().updateCoordinates(
+    id,
+    latitude,
+    longitude
+  );
+  revalidatePath("/");
+  return { success: updated !== null };
+}
+
+// 좌표 미확정 게시물을 장소명으로 다시 지오코딩.
+// 성공하면 좌표를 채워 저장하고, 실패하면 좌표는 그대로 둡니다.
+export async function regeocodePost(
+  id: string
+): Promise<{ success: boolean }> {
+  if (!id) {
+    return { success: false };
+  }
+  const repo = getRepository();
+  const posts = await repo.list();
+  const target = posts.find((p) => p.id === id);
+  if (!target) {
+    return { success: false };
+  }
+  const geo = await geocode(target.location);
+  if (!geo) {
+    return { success: false };
+  }
+  const updated = await repo.updateCoordinates(
+    id,
+    geo.latitude,
+    geo.longitude
+  );
+  revalidatePath("/");
+  return { success: updated !== null };
 }

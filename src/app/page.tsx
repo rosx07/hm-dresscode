@@ -1,8 +1,7 @@
 import PostForm from "@/components/PostForm";
-import PostList from "@/components/PostList";
+import MoodExplorer from "@/components/MoodExplorer";
 import HeroCards from "@/components/HeroCards";
 import ReadyToWear from "@/components/ReadyToWear";
-import Showroom from "@/components/Showroom";
 import { getRepository } from "@/lib/repository";
 
 // 저장된 최신 상태를 매 요청마다 읽습니다.
@@ -68,10 +67,10 @@ export default async function Home() {
         {/* ── READY-TO-WEAR + CATEGORIES ───── */}
         <ReadyToWear />
 
-        {/* ── 지도: 장소 안내 ──────────────── */}
-        <Showroom />
+        {/* ── 지도 + 목록: 사용자 등록 장소 기반 (F07~F09) ── */}
+        <MoodExplorer posts={posts} />
 
-        {/* ── 내 무드 기록하기 (실제 기능) ──── */}
+        {/* ── 내 무드 기록하기 (등록 폼) ──── */}
         <section className="record" id="record">
           <div className="rail">
             <span className="rail__label">Record</span>
@@ -80,9 +79,8 @@ export default async function Home() {
           <p className="record__sub">
             다녀온 장소의 분위기와 옷차림을 직접 남겨보세요.
           </p>
-          <div className="grid">
+          <div className="grid grid--single">
             <PostForm />
-            <PostList posts={posts} />
           </div>
         </section>
       </main>

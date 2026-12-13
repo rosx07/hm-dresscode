@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { deletePost } from "@/app/actions";
-import type { Post } from "@/lib/types";
+import { hasCoordinates, type Post } from "@/lib/types";
 
 function formatDate(iso: string): string {
   try {
@@ -16,7 +16,14 @@ function formatDate(iso: string): string {
   }
 }
 
-export default function PostCard({ post }: { post: Post }) {
+interface PostCardProps {
+  post: Post;
+  // 지도와 연동되는 선택 상태 (선택 사항)
+  active?: boolean;
+  onSelect?: (id: string) => void;
+}
+
+export default function PostCard({ post, active, onSelect }: PostCardProps) {
   const [pending, startTransition] = useTransition();
   const [removed, setRemoved] = useState(false);
 
@@ -33,13 +40,19 @@ export default function PostCard({ post }: { post: Post }) {
   if (removed) return null;
 
   return (
-    <li className="post">
+    <li
+      className={`post ${active ? "post--active" : ""}`}
+      onClick={onSelect ? () => onSelect(post.id) : undefined}
+    >
       <div className="post__head">
         <h3 className="post__location">{post.location}</h3>
         <button
           type="button"
           className="post__delete"
-          onClick={handleDelete}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleDelete();
+          }}
           disabled={pending}
           aria-label="게시물 삭제"
         >
@@ -67,7 +80,14 @@ export default function PostCard({ post }: { post: Post }) {
         </div>
       ) : null}
 
-      <time className="post__date">{formatDate(post.createdAt)}</time>
+      <div className="post__foot">
+        <time className="post__date">{formatDate(post.createdAt)}</time>
+        {!hasCoordinates(post) ? (
+          <span className="post__nogeo" title="좌표를 찾지 못해 지도에 표시되지 않습니다">
+            위치 미확정
+          </span>
+        ) : null}
+      </div>
     </li>
   );
 }

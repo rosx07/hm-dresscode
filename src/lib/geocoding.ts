@@ -24,6 +24,26 @@ export interface GeocodingProvider {
   geocode(query: string): Promise<GeocodeResult | null>;
 }
 
+// Nominatim 응답(JSON 배열)에서 첫 결과의 좌표를 뽑아내는 순수 함수.
+// 외부 호출과 분리해 단위 테스트가 쉽도록 했습니다.
+// 결과가 없거나 좌표가 유효한 숫자가 아니면 null을 반환합니다.
+export function parseNominatimResponse(data: unknown): GeocodeResult | null {
+  if (!Array.isArray(data) || data.length === 0) {
+    return null;
+  }
+  const top = data[0] as {
+    lat?: string;
+    lon?: string;
+    display_name?: string;
+  };
+  const latitude = Number(top.lat);
+  const longitude = Number(top.lon);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    return null;
+  }
+  return { latitude, longitude, displayName: top.display_name };
+}
+
 // 외부 호출 공통 옵션
 const DEFAULT_TIMEOUT_MS = 5000;
 
@@ -79,27 +99,8 @@ export class NominatimProvider implements GeocodingProvider {
       }
 
       const data: unknown = await res.json();
-      if (!Array.isArray(data) || data.length === 0) {
-        // 검색 결과 없음 → null (정상 흐름)
-        return null;
-      }
-
-      const top = data[0] as {
-        lat?: string;
-        lon?: string;
-        display_name?: string;
-      };
-      const latitude = Number(top.lat);
-      const longitude = Number(top.lon);
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-        return null;
-      }
-
-      return {
-        latitude,
-        longitude,
-        displayName: top.display_name,
-      };
+      // 검색 결과 없음/좌표 무효 → null (정상 흐름)
+      return parseNominatimResponse(data);
     } catch {
       // 네트워크 오류/타임아웃/abort → null
       return null;

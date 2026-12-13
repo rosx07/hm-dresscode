@@ -40,3 +40,16 @@ export type PostInput = Omit<Post, "id" | "createdAt">;
 export function normalizeMoodTag(raw: string): string {
   return raw.trim().replace(/^#+/, "").trim();
 }
+
+// 좌표(위도/경도)가 모두 유효한 숫자로 채워졌는지 확인합니다.
+// 지도 기능에서 "핀을 찍을 수 있는 게시물"과 "위치 미확정 게시물"을 구분하는 기준입니다.
+export function hasCoordinates(
+  post: Pick<Post, "latitude" | "longitude">
+): boolean {
+  return (
+    typeof post.latitude === "number" &&
+    Number.isFinite(post.latitude) &&
+    typeof post.longitude === "number" &&
+    Number.isFinite(post.longitude)
+  );
+}

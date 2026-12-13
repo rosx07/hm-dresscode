@@ -1215,3 +1215,10 @@ textarea:focus {
   grid-template-columns: 1fr;
   max-width: 520px;
 }
+
+/* 지도에 표시할 핀이 없을 때 지도 아래 안내 */
+.map-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}

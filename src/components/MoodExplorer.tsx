@@ -96,21 +96,19 @@ export default function MoodExplorer({ posts }: { posts: Post[] }) {
       {/* ── 지도(F07) + 카드 목록(F09 연동) ──── */}
       <div className="explorer__grid">
         <div className="explorer__map">
-          {mappableCount > 0 ? (
-            <PostMap
-              posts={filtered}
-              activeId={activeId}
-              onSelect={setActiveId}
-            />
-          ) : (
-            <div className="map-canvas map-canvas--fallback">
-              <span className="map-fallback__text">
-                {posts.length === 0
-                  ? "등록된 장소가 없어요. 아래에서 장소를 기록해 보세요."
-                  : "조건에 맞는 좌표가 있는 장소가 없어요."}
-              </span>
-            </div>
-          )}
+          {/* 핀이 없어도 지도는 항상 표시 (좌표 있는 장소가 생기면 핀이 찍힘) */}
+          <PostMap
+            posts={filtered}
+            activeId={activeId}
+            onSelect={setActiveId}
+          />
+          {mappableCount === 0 ? (
+            <p className="map-hint">
+              {posts.length === 0
+                ? "아직 등록된 장소가 없어요. 아래에서 장소를 기록하면 지도에 표시돼요."
+                : "표시할 좌표가 있는 장소가 없어요. (위치 미확정 장소는 지도에 나타나지 않아요)"}
+            </p>
+          ) : null}
         </div>
 
         <div className="explorer__list">

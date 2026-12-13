@@ -1222,3 +1222,49 @@ textarea:focus {
   font-size: 0.8rem;
   color: var(--ink-soft);
 }
+
+/* 추천 옷차림 — 접기/펼치기 토글 */
+.outfit {
+  margin-top: var(--space-xs);
+  border-top: var(--hairline);
+  padding-top: var(--space-xs);
+}
+
+.outfit__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0;
+  cursor: pointer;
+}
+
+.outfit__toggle:hover {
+  color: var(--ink);
+}
+
+.outfit__chevron {
+  transition: transform 0.2s ease;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.outfit__chevron--open {
+  transform: rotate(180deg);
+}
+
+.outfit__text {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}

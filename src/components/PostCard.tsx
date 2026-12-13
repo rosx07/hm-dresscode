@@ -26,6 +26,8 @@ interface PostCardProps {
 export default function PostCard({ post, active, onSelect }: PostCardProps) {
   const [pending, startTransition] = useTransition();
   const [removed, setRemoved] = useState(false);
+  // 추천 옷차림 펼침 상태
+  const [outfitOpen, setOutfitOpen] = useState(false);
 
   function handleDelete() {
     startTransition(async () => {
@@ -69,14 +71,27 @@ export default function PostCard({ post, active, onSelect }: PostCardProps) {
       </div>
 
       {post.outfit ? (
-        <div className="outfit-card">
-          <div className="outfit-card__head">
-            <span className="outfit-card__label">( 추천 코디 )</span>
-            <span className="outfit-card__arrow" aria-hidden="true">
-              ↗
+        <div className="outfit">
+          <button
+            type="button"
+            className="outfit__toggle"
+            aria-expanded={outfitOpen}
+            onClick={(e) => {
+              e.stopPropagation();
+              setOutfitOpen((v) => !v);
+            }}
+          >
+            <span>추천 옷차림 확인하기</span>
+            <span
+              className={`outfit__chevron ${outfitOpen ? "outfit__chevron--open" : ""}`}
+              aria-hidden="true"
+            >
+              ⌄
             </span>
-          </div>
-          <p className="outfit-card__text">{post.outfit}</p>
+          </button>
+          {outfitOpen ? (
+            <p className="outfit__text">{post.outfit}</p>
+          ) : null}
         </div>
       ) : null}
 
